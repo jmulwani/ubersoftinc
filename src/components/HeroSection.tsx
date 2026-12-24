@@ -1,7 +1,6 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import ParticleNetwork from "@/components/anim/ParticleNetwork";
 import Typewriter from "@/components/anim/Typewriter";
-import Reveal from "@/components/anim/Reveal";
 
 const HeroSection = () => {
   return (
@@ -19,7 +18,7 @@ const HeroSection = () => {
       />
 
       <div className="relative z-10 container mx-auto px-4 flex-1 flex flex-col items-center justify-center text-center pt-28 pb-16">
-        <Reveal delay={0}>
+        <div>
           <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8">
             <span className="relative flex h-2 w-2">
               <span className="animate-pulse-dot absolute inline-flex h-2 w-2 rounded-full bg-gold" />
@@ -28,9 +27,9 @@ const HeroSection = () => {
               Trusted IT Consulting <span className="text-gold">·</span> Since 2012
             </span>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={120}>
+        <div>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight mb-6 max-w-5xl">
             We Help Organizations
             <br />
@@ -45,16 +44,16 @@ const HeroSection = () => {
               />
             </span>
           </h1>
-        </Reveal>
+        </div>
 
-        <Reveal delay={240}>
+        <div>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
             Creative and tailored IT solutions to develop brands and businesses across
             North America — from cloud and security to enterprise infrastructure.
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={360}>
+        <div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="#services"
@@ -71,16 +70,16 @@ const HeroSection = () => {
               Get In Touch
             </a>
           </div>
-        </Reveal>
+        </div>
 
         {/* Scroll indicator */}
-        <Reveal delay={600} className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:block">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:block">
           <a href="#about" aria-label="Scroll to about section">
             <div className="w-6 h-10 border-2 border-muted-foreground/40 rounded-full flex items-start justify-center p-1.5 animate-bounce">
               <div className="w-1 h-2 bg-gold rounded-full" />
             </div>
           </a>
-        </Reveal>
+        </div>
       </div>
 
       {/* Soft fade into the next section */}

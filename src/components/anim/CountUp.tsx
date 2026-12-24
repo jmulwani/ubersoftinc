@@ -10,12 +10,15 @@ interface CountUpProps {
 /** Counts from 0 to `end` with an ease-out curve when scrolled into view. */
 const CountUp = ({ end, suffix = "", duration = 1800, className }: CountUpProps) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(end);
   const started = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || started.current) return;
+    // Already on screen: keep the final number instead of resetting it in view
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setValue(0);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting || started.current) return;

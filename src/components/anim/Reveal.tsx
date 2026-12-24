@@ -11,18 +11,22 @@ interface RevealProps {
   as?: keyof JSX.IntrinsicElements;
 }
 
-/** Fades and slides children in the first time they scroll into view. */
+/**
+ * Fades and slides children in the first time they scroll into view.
+ * Content starts visible and is only hidden once JS runs, and only if it is still below the screen.
+ */
 const Reveal = ({ children, className, direction = "up", delay = 0, as: Tag = "div" }: RevealProps) => {
   const ref = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [state, setState] = useState<"initial" | "hidden" | "visible">("initial");
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || el.getBoundingClientRect().top < window.innerHeight) return;
+    setState("hidden");
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          setState("visible");
           observer.disconnect();
         }
       },
@@ -37,11 +41,13 @@ const Reveal = ({ children, className, direction = "up", delay = 0, as: Tag = "d
     {
       ref,
       className: cn(
-        "reveal-hidden",
-        direction === "left" && "reveal-left",
-        direction === "right" && "reveal-right",
-        direction === "scale" && "reveal-scale",
-        visible && "reveal-visible",
+        state !== "initial" && [
+          "reveal-hidden",
+          direction === "left" && "reveal-left",
+          direction === "right" && "reveal-right",
+          direction === "scale" && "reveal-scale",
+        ],
+        state === "visible" && "reveal-visible",
         className
       ),
       style: { "--reveal-delay": `${delay}ms` } as React.CSSProperties,

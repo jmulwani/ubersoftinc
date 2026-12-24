@@ -8,10 +8,10 @@ interface TypewriterProps {
   holdTime?: number;
 }
 
-/** Types, holds, then deletes each word in a loop with a blinking caret. */
+/** Holds, deletes, then types each word in a loop with a blinking caret. Starts with the first word complete. */
 const Typewriter = ({ words, className, typeSpeed = 65, deleteSpeed = 35, holdTime = 2200 }: TypewriterProps) => {
   const [wordIndex, setWordIndex] = useState(0);
-  const [text, setText] = useState("");
+  const [text, setText] = useState(words[0]);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {

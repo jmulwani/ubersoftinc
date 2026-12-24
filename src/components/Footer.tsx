@@ -1,6 +1,11 @@
+import { useEffect, useState } from "react";
 import logo from "@/assets/ubersoft-logo.png";
 
 const Footer = () => {
+  // Set in the browser: the HTML is rendered at build time, possibly in an earlier year
+  const [year, setYear] = useState<number>();
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
     <footer className="relative border-t border-border/60 py-12 overflow-hidden">
       <div
@@ -38,7 +43,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <p className="text-muted-foreground/70 text-sm text-center md:text-right">
-            © {new Date().getFullYear()} Ubersoft Consulting Inc. All rights reserved
+            © {year} Ubersoft Consulting Inc. All rights reserved
           </p>
         </div>
       </div>

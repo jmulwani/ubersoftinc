@@ -1,0 +1,8 @@
+/* Loaded after the page has finished loading (see main.tsx): only used below the fold. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
