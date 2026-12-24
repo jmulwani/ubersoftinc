@@ -141,6 +141,30 @@
     animation: shimmer 4s linear infinite;
   }
 
+  /* Soft glow drawn as a gradient. Large blur() filters stall Safari on iPhones. */
+  .glow {
+    --glow-color: var(--gold);
+  }
+  .glow-blue {
+    --glow-color: 217 91% 60%;
+  }
+  .glow::before {
+    content: "";
+    position: absolute;
+    inset: -55%;
+    background: radial-gradient(
+      closest-side,
+      hsl(var(--glow-color) / 0.781) 0%,
+      hsl(var(--glow-color) / 0.730) 15%,
+      hsl(var(--glow-color) / 0.590) 30%,
+      hsl(var(--glow-color) / 0.400) 45%,
+      hsl(var(--glow-color) / 0.217) 60%,
+      hsl(var(--glow-color) / 0.088) 75%,
+      hsl(var(--glow-color) / 0.027) 88%,
+      hsl(var(--glow-color) / 0) 100%
+    );
+  }
+
   .glass {
     background: hsl(var(--surface-raised) / 0.6);
     backdrop-filter: blur(16px);
@@ -278,6 +302,25 @@
   .reveal-hidden.reveal-visible {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Phones and tablets: drop effects that are expensive to draw. Keep in sync with lib/lite-effects.ts */
+@media (max-width: 767px), (pointer: coarse) {
+  .glass {
+    background: hsl(var(--surface-raised) / 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .bg-grid {
+    mask-image: none;
+    -webkit-mask-image: none;
+    opacity: 0.4;
+  }
+  .text-gradient-gold,
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
   }
 }
 

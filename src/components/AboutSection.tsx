@@ -20,7 +20,7 @@ const AboutSection = () => {
   return (
     <section id="about" className="relative py-28 overflow-hidden">
       <div
-        className="absolute top-1/3 -left-40 w-[420px] h-[420px] rounded-full bg-gold opacity-[0.05] blur-[130px]"
+        className="absolute top-1/3 -left-40 w-[420px] h-[420px] glow opacity-[0.05]"
         aria-hidden="true"
       />
 
@@ -70,7 +70,7 @@ const AboutSection = () => {
           <Reveal direction="right" delay={200}>
             <div className="relative">
               <div
-                className="absolute -inset-6 rounded-3xl bg-gradient-to-br from-gold/20 via-transparent to-blue-500/10 blur-2xl"
+                className="absolute -inset-6 rounded-3xl bg-gradient-to-br from-gold/20 via-transparent to-blue-500/10 blur-2xl max-md:hidden"
                 aria-hidden="true"
               />
               <AzureConsole />

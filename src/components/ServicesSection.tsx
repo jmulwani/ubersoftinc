@@ -45,7 +45,7 @@ const ServicesSection = () => {
         aria-hidden="true"
       />
       <div
-        className="absolute -bottom-32 right-1/4 w-[460px] h-[460px] rounded-full bg-gold opacity-[0.05] blur-[140px]"
+        className="absolute -bottom-32 right-1/4 w-[460px] h-[460px] glow opacity-[0.05]"
         aria-hidden="true"
       />
 

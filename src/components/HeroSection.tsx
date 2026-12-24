@@ -9,11 +9,11 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-grid" aria-hidden="true" />
       <ParticleNetwork className="absolute inset-0" />
       <div
-        className="absolute -top-40 left-1/4 w-[500px] h-[500px] rounded-full bg-gold opacity-[0.07] blur-[140px] animate-float-slow"
+        className="absolute -top-40 left-1/4 w-[500px] h-[500px] glow opacity-[0.07] animate-float-slow"
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-blue-500 opacity-[0.08] blur-[140px] animate-float"
+        className="absolute bottom-0 right-0 w-[400px] h-[400px] glow glow-blue opacity-[0.08] animate-float"
         aria-hidden="true"
       />
 

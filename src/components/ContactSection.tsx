@@ -16,7 +16,7 @@ const ContactSection = () => {
     <section id="contact" className="relative py-28 overflow-hidden">
       {/* Central glow */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-gold opacity-[0.06] blur-[140px]"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] glow opacity-[0.06]"
         aria-hidden="true"
       />
       <div className="absolute inset-0 bg-grid" aria-hidden="true" />

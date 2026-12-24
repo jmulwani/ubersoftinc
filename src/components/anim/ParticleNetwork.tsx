@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { prefersLiteEffects } from "@/lib/lite-effects";
 
 interface Particle {
   x: number;
@@ -30,12 +31,16 @@ const ParticleNetwork = ({ className }: { className?: string }) => {
     let height = 0;
     let raf = 0;
     const mouse = { x: -9999, y: -9999 };
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, prefersLiteEffects() ? 1.5 : 2);
 
     const resize = () => {
       const rect = canvas.parentElement?.getBoundingClientRect();
-      width = rect?.width ?? window.innerWidth;
-      height = rect?.height ?? window.innerHeight;
+      const nextWidth = rect?.width ?? window.innerWidth;
+      const nextHeight = rect?.height ?? window.innerHeight;
+      // Safari fires resize whenever its address bar slides in or out
+      if (nextWidth === width && nextHeight === height) return;
+      width = nextWidth;
+      height = nextHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
@@ -116,13 +121,21 @@ const ParticleNetwork = ({ className }: { className?: string }) => {
     };
 
     resize();
-    draw();
+    if (reduced) draw();
+
+    // Only animate while the canvas is on screen
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (entry.isIntersecting && !reduced) raf = requestAnimationFrame(draw);
+    });
+    observer.observe(canvas);
 
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMouseMove);
     document.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);

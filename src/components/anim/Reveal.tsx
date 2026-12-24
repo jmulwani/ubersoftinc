@@ -1,5 +1,6 @@
 import { createElement, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { prefersLiteEffects } from "@/lib/lite-effects";
 
 interface RevealProps {
   children: ReactNode;
@@ -14,6 +15,7 @@ interface RevealProps {
 /**
  * Fades and slides children in the first time they scroll into view.
  * Content starts visible and is only hidden once JS runs, and only if it is still below the screen.
+ * On phones and tablets it simply stays visible.
  */
 const Reveal = ({ children, className, direction = "up", delay = 0, as: Tag = "div" }: RevealProps) => {
   const ref = useRef<HTMLElement>(null);
@@ -21,7 +23,7 @@ const Reveal = ({ children, className, direction = "up", delay = 0, as: Tag = "d
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || el.getBoundingClientRect().top < window.innerHeight) return;
+    if (!el || prefersLiteEffects() || el.getBoundingClientRect().top < window.innerHeight) return;
     setState("hidden");
     const observer = new IntersectionObserver(
       ([entry]) => {
